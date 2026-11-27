@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="mpft_clinic_space.client/mpft_clinic_space.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="MPFT_Clinic_Space.Data/MPFT_Clinic_Space.Data.csproj" />
+  <Project Path="MPFT_Clinic_Space.Server/MPFT_Clinic_Space.Server.csproj" />
+  <Project Path="MPFT_Clinic_Space.Services/MPFT_Clinic_Space.Services.csproj" />
+  <Project Path="MPFT_Clinic_Space.Tests/MPFT_Clinic_Space.Tests.csproj" />
+</Solution>

@@ -1,0 +1,6 @@
+@MPFT_Clinic_Space.Server_HostAddress = http://localhost:5189
+
+GET {{MPFT_Clinic_Space.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

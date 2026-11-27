@@ -1,0 +1,222 @@
+[
+  {
+    "Region": "Staffordshire",
+    "Site": "Stafford Community Health Hub",
+    "Building": "Alder House"
+  },
+  {
+    "Region": "Staffordshire",
+    "Site": "Stafford Community Health Hub",
+    "Building": "Birch House"
+  },
+  {
+    "Region": "Staffordshire",
+    "Site": "Cannock Wellbeing Campus",
+    "Building": "Cedar House"
+  },
+  {
+    "Region": "Staffordshire",
+    "Site": "Cannock Wellbeing Campus",
+    "Building": "Hawthorn House"
+  },
+  {
+    "Region": "Shropshire",
+    "Site": "Shrewsbury Integrated Care Centre",
+    "Building": "Rowan House"
+  },
+  {
+    "Region": "Shropshire",
+    "Site": "Shrewsbury Integrated Care Centre",
+    "Building": "Willow House"
+  },
+  {
+    "Region": "Shropshire",
+    "Site": "Oswestry Community Clinic",
+    "Building": "Sycamore House"
+  },
+  {
+    "Region": "Shropshire",
+    "Site": "Oswestry Community Clinic",
+    "Building": "Beech House"
+  },
+  {
+    "Region": "West Midlands",
+    "Site": "Birmingham South Health Centre",
+    "Building": "Chestnut House"
+  },
+  {
+    "Region": "West Midlands",
+    "Site": "Birmingham South Health Centre",
+    "Building": "Linden House"
+  },
+  {
+    "Region": "West Midlands",
+    "Site": "Dudley Community Hospital Site",
+    "Building": "Maple House"
+  },
+  {
+    "Region": "West Midlands",
+    "Site": "Dudley Community Hospital Site",
+    "Building": "Oak House"
+  },
+  {
+    "Region": "Worcestershire",
+    "Site": "Worcester Riverside Clinic",
+    "Building": "Ash House"
+  },
+  {
+    "Region": "Worcestershire",
+    "Site": "Worcester Riverside Clinic",
+    "Building": "Elm House"
+  },
+  {
+    "Region": "Worcestershire",
+    "Site": "Redditch Health & Wellbeing Centre",
+    "Building": "Juniper House"
+  },
+  {
+    "Region": "Worcestershire",
+    "Site": "Redditch Health & Wellbeing Centre",
+    "Building": "Yew House"
+  },
+  {
+    "Region": "Warwickshire",
+    "Site": "Nuneaton Wellbeing Hub",
+    "Building": "Hazel House"
+  },
+  {
+    "Region": "Warwickshire",
+    "Site": "Nuneaton Wellbeing Hub",
+    "Building": "Ivy House"
+  },
+  {
+    "Region": "Warwickshire",
+    "Site": "Leamington Spa Community Clinic",
+    "Building": "Heather House"
+  },
+  {
+    "Region": "Warwickshire",
+    "Site": "Leamington Spa Community Clinic",
+    "Building": "Bracken House"
+  },
+  {
+    "Region": "Derbyshire",
+    "Site": "Derby City Health Hub",
+    "Building": "Fern House"
+  },
+  {
+    "Region": "Derbyshire",
+    "Site": "Derby City Health Hub",
+    "Building": "Meadow House"
+  },
+  {
+    "Region": "Derbyshire",
+    "Site": "Chesterfield Community Clinic",
+    "Building": "Brook House"
+  },
+  {
+    "Region": "Derbyshire",
+    "Site": "Chesterfield Community Clinic",
+    "Building": "Riverside House"
+  },
+  {
+    "Region": "Nottinghamshire",
+    "Site": "Nottingham North Community Centre",
+    "Building": "Hilltop House"
+  },
+  {
+    "Region": "Nottinghamshire",
+    "Site": "Nottingham North Community Centre",
+    "Building": "Parkview House"
+  },
+  {
+    "Region": "Nottinghamshire",
+    "Site": "Mansfield Health Hub",
+    "Building": "Orchard House"
+  },
+  {
+    "Region": "Nottinghamshire",
+    "Site": "Mansfield Health Hub",
+    "Building": "Rosewood House"
+  },
+  {
+    "Region": "Leicestershire",
+    "Site": "Leicester Central Clinic",
+    "Building": "Stonebridge House"
+  },
+  {
+    "Region": "Leicestershire",
+    "Site": "Leicester Central Clinic",
+    "Building": "Kingsgate House"
+  },
+  {
+    "Region": "Leicestershire",
+    "Site": "Loughborough Health Campus",
+    "Building": "Queensgate House"
+  },
+  {
+    "Region": "Leicestershire",
+    "Site": "Loughborough Health Campus",
+    "Building": "Regent House"
+  },
+  {
+    "Region": "Northamptonshire",
+    "Site": "Northampton East Clinic",
+    "Building": "Victoria House"
+  },
+  {
+    "Region": "Northamptonshire",
+    "Site": "Northampton East Clinic",
+    "Building": "Churchill House"
+  },
+  {
+    "Region": "Northamptonshire",
+    "Site": "Kettering Community Health Hub",
+    "Building": "Cavendish House"
+  },
+  {
+    "Region": "Northamptonshire",
+    "Site": "Kettering Community Health Hub",
+    "Building": "Lichfield House"
+  },
+  {
+    "Region": "Lincolnshire",
+    "Site": "Lincoln City Clinic",
+    "Building": "Tamworth House"
+  },
+  {
+    "Region": "Lincolnshire",
+    "Site": "Lincoln City Clinic",
+    "Building": "Trent House"
+  },
+  {
+    "Region": "Lincolnshire",
+    "Site": "Boston Community Health Centre",
+    "Building": "Severn House"
+  },
+  {
+    "Region": "Lincolnshire",
+    "Site": "Boston Community Health Centre",
+    "Building": "Avon House"
+  },
+  {
+    "Region": "Herefordshire",
+    "Site": "Hereford Community Clinic",
+    "Building": "Meridian House"
+  },
+  {
+    "Region": "Herefordshire",
+    "Site": "Hereford Community Clinic",
+    "Building": "Northgate House"
+  },
+  {
+    "Region": "Herefordshire",
+    "Site": "Ross-on-Wye Health Hub",
+    "Building": "Southgate House"
+  },
+  {
+    "Region": "Herefordshire",
+    "Site": "Ross-on-Wye Health Hub",
+    "Building": "Westfield House"
+  }
+]
