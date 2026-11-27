@@ -39,6 +39,12 @@ namespace MPFT_Clinic_Space.Services.Services
                 return resultModel;
             }
 
+            if (!await _dbClient.BuildingExists(dto.BuildingId!.Value))
+            {
+                resultModel.Message = "Selected building does not exist";
+                return resultModel;
+            }
+
             var request = new ClinicalSpaceRequest
             {
                 RequesterId = requesterId,

@@ -12,5 +12,6 @@ namespace MPFT_Clinic_Space.Data.DBClient
         Task<List<RequestSummaryDto>> GetAdminRequestList();
         Task<RequestDetailDto?> GetRequestById(int requestId, int userId, bool isAdmin);
         Task<int> RequestApproval(int requestId, RequestStatus newStatus, int adminId);
+        Task<bool> BuildingExists(int buildingId);
     }
 }

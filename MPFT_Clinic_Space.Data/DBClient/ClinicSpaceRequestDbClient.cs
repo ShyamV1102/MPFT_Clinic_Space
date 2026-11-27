@@ -101,5 +101,10 @@ namespace MPFT_Clinic_Space.Data.DBClient
                 .SetProperty(r => r.UpdatedAt, DateTime.UtcNow)
                 );
         }
+
+        public async Task<bool> BuildingExists(int buildingId)
+        {
+            return await _context.Buildings.AnyAsync(b => b.Id == buildingId);
+        }
     }
 }
