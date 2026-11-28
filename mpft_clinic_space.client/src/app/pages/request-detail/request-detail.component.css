@@ -1,0 +1,156 @@
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #12262b;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: #0f8083;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+.page-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.page-head h1 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.card {
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid #dbe5e6;
+    border-radius: 12px;
+}
+
+.card h2 {
+    margin: 0 0 .75rem;
+    font-size: 1.05rem;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: minmax(160px, 220px) 1fr;
+    gap: .5rem 1rem;
+    margin: 0;
+}
+
+dt {
+    font-weight: 600;
+    color: #4a5e63;
+}
+
+dd {
+    margin: 0;
+}
+
+.status {
+    display: inline-block;
+    padding: .25rem .7rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.status-submitted {
+    background: #fff5ec;
+    color: #8a4a12;
+}
+
+.status-accepted {
+    background: #e6f6ec;
+    color: #1d6b3a;
+}
+
+.status-rejected {
+    background: #fdecec;
+    color: #b3261e;
+}
+
+.alert {
+    padding: .75rem 1rem;
+    background: #fdecec;
+    color: #b3261e;
+    border-radius: 10px;
+}
+
+.success {
+    padding: .75rem 1rem;
+    background: #e6f6ec;
+    color: #1d6b3a;
+    border-radius: 10px;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+
+.btn-accept,
+.btn-reject {
+    padding: .65rem 1.4rem;
+    font: inherit;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btn-accept {
+    color: #fff;
+    background: #1d6b3a;
+    border: 0;
+}
+
+.btn-accept:hover {
+    background: #17552e;
+}
+
+.btn-reject {
+    color: #b3261e;
+    background: #fff;
+    border: 1.5px solid #e0a19c;
+}
+
+.btn-reject:hover {
+    background: #fdecec;
+}
+
+.btn-accept:disabled,
+.btn-reject:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.btn-accept:focus-visible,
+.btn-reject:focus-visible,
+.back:focus-visible {
+    outline: 3px solid #14a3a6;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    dl {
+        grid-template-columns: 1fr;
+    }
+
+    dd {
+        margin-bottom: .5rem;
+    }
+}

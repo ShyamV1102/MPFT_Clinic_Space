@@ -1,0 +1,80 @@
+<main class="page">
+  <a routerLink="/requests" class="back">&larr; Back to requests</a>
+
+  @if (loading()) {
+    <p>Loading request...</p>
+  } @else if (!request()) {
+    <p class="alert" role="alert">{{ errorMessage() || 'Request not found.' }}</p>
+  } @else {
+    @let r = request()!;
+
+    <div class="page-head">
+      <h1>Request {{ r.id }}</h1>
+      <span class="status" [class]="'status status-' + r.status.toLowerCase()">{{ r.status }}</span>
+    </div>
+
+    @if (successMessage()) {
+      <p class="success" role="status">{{ successMessage() }}</p>
+    }
+    @if (errorMessage()) {
+      <p class="alert" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <section class="card">
+      <h2>Requester</h2>
+      <dl>
+        <dt>Name</dt><dd>{{ r.requesterName }}</dd>
+        <dt>Email address</dt><dd>{{ r.requesterEmail }}</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Budget</h2>
+      <dl>
+        <dt>Cost code</dt><dd>{{ r.costCode }}</dd>
+        <dt>Budget holder</dt><dd>{{ r.budgetHolderName }}</dd>
+        <dt>Budget holder email address</dt><dd>{{ r.budgetHolderEmail }}</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Location and dates</h2>
+      <dl>
+        <dt>Region</dt><dd>{{ r.regionName }}</dd>
+        <dt>Site</dt><dd>{{ r.siteName }}</dd>
+        <dt>Building</dt><dd>{{ r.buildingName }}</dd>
+        <dt>Start</dt><dd>{{ r.startDateTime | date: 'dd/MM/yyyy HH:mm' }}</dd>
+        <dt>End</dt><dd>{{ r.endDateTime | date: 'dd/MM/yyyy HH:mm' }}</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Requirements</h2>
+      <dl>
+        <dt>Sink required</dt><dd>{{ r.sinkRequired ? 'Yes' : 'No' }}</dd>
+        <dt>Clinical couch required</dt><dd>{{ r.clinicalCouchRequired ? 'Yes' : 'No' }}</dd>
+        <dt>Other requirements</dt><dd>{{ r.additionalRequirements || 'None' }}</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>History</h2>
+      <dl>
+        <dt>Submitted</dt><dd>{{ r.createdAt | date: 'dd/MM/yyyy HH:mm' }}</dd>
+        <dt>Processed by</dt><dd>{{ r.processedByName || 'Not yet processed' }}</dd>
+        @if (r.processedAt) {
+          <dt>Processed at</dt><dd>{{ r.processedAt | date: 'dd/MM/yyyy HH:mm' }}</dd>
+        }
+      </dl>
+    </section>
+
+    @if (isAdmin && r.status === 'Submitted') {
+      <div class="actions">
+        <button type="button" class="btn-reject" (click)="process('Rejected')" [disabled]="processing()">Reject</button>
+        <button type="button" class="btn-accept" (click)="process('Accepted')" [disabled]="processing()">
+          {{ processing() ? 'Saving...' : 'Accept' }}
+        </button>
+      </div>
+    }
+  }
+</main>

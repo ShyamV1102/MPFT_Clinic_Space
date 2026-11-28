@@ -1,0 +1,158 @@
+<main class="page">
+  <h1>New clinical space request</h1>
+
+  @if (errorMessage()) {
+    <p class="alert" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="form">
+
+    <fieldset>
+      <legend>Your details</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="requesterName">Name</label>
+          <input id="requesterName" type="text" [value]="user?.name ?? ''" readonly />
+        </div>
+        <div class="field">
+          <label for="requesterEmail">Email address</label>
+          <input id="requesterEmail" type="email" [value]="user?.email ?? ''" readonly />
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Budget</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="costCode">Cost code</label>
+          <input id="costCode" type="text" formControlName="costCode"
+                 [attr.aria-invalid]="isInvalid('costCode')"
+                 [attr.aria-describedby]="isInvalid('costCode') ? 'costCode-error' : null" />
+          @if (isInvalid('costCode')) {
+            <p id="costCode-error" class="field-error">Enter a cost code (up to 50 characters).</p>
+          }
+        </div>
+        <div class="field">
+          <label for="budgetHolderName">Budget holder name</label>
+          <input id="budgetHolderName" type="text" formControlName="budgetHolderName"
+                 [attr.aria-invalid]="isInvalid('budgetHolderName')"
+                 [attr.aria-describedby]="isInvalid('budgetHolderName') ? 'budgetHolderName-error' : null" />
+          @if (isInvalid('budgetHolderName')) {
+            <p id="budgetHolderName-error" class="field-error">Enter the budget holder's name.</p>
+          }
+        </div>
+        <div class="field">
+          <label for="budgetHolderEmail">Budget holder email address</label>
+          <input id="budgetHolderEmail" type="email" formControlName="budgetHolderEmail"
+                 [attr.aria-invalid]="isInvalid('budgetHolderEmail')"
+                 [attr.aria-describedby]="isInvalid('budgetHolderEmail') ? 'budgetHolderEmail-error' : null" />
+          @if (isInvalid('budgetHolderEmail')) {
+            <p id="budgetHolderEmail-error" class="field-error">Enter a valid email address.</p>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Location</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="regionId">Region</label>
+          <select id="regionId" formControlName="regionId" [attr.aria-invalid]="isInvalid('regionId')">
+            <option [ngValue]="null">Select a region</option>
+            @for (r of regions(); track r.id) {
+              <option [ngValue]="r.id">{{ r.name }}</option>
+            }
+          </select>
+          @if (isInvalid('regionId')) { <p class="field-error">Select a region.</p> }
+        </div>
+        <div class="field">
+          <label for="siteId">Site</label>
+          <select id="siteId" formControlName="siteId" [attr.aria-invalid]="isInvalid('siteId')">
+            <option [ngValue]="null">Select a site</option>
+            @for (s of sites(); track s.id) {
+              <option [ngValue]="s.id">{{ s.name }}</option>
+            }
+          </select>
+          @if (isInvalid('siteId')) { <p class="field-error">Select a site.</p> }
+        </div>
+        <div class="field">
+          <label for="buildingId">Building</label>
+          <select id="buildingId" formControlName="buildingId" [attr.aria-invalid]="isInvalid('buildingId')">
+            <option [ngValue]="null">Select a building</option>
+            @for (b of buildings(); track b.id) {
+              <option [ngValue]="b.id">{{ b.name }}</option>
+            }
+          </select>
+          @if (isInvalid('buildingId')) { <p class="field-error">Select a building.</p> }
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Dates</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="startDateTime">Start date and time</label>
+          <input id="startDateTime" type="datetime-local" formControlName="startDateTime" [min]="minDateTime"
+                 [attr.aria-invalid]="isInvalid('startDateTime')" />
+          @if (isInvalid('startDateTime')) {
+            <p class="field-error">
+              {{ form.controls.startDateTime.hasError('inPast') ? 'Start cannot be in the past.' : 'Enter a start date and time.' }}
+            </p>
+          }
+        </div>
+        <div class="field">
+          <label for="endDateTime">End date and time</label>
+          <input id="endDateTime" type="datetime-local" formControlName="endDateTime" [min]="minDateTime"
+                 [attr.aria-invalid]="isInvalid('endDateTime') || (form.hasError('endBeforeStart') && form.controls.endDateTime.touched)" />
+          @if (isInvalid('endDateTime')) {
+            <p class="field-error">Enter an end date and time.</p>
+          } @else if (form.hasError('endBeforeStart') && form.controls.endDateTime.touched) {
+            <p class="field-error">End must be after the start.</p>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Additional requirements</legend>
+
+      <fieldset class="inline">
+        <legend>Sink required?</legend>
+        <label><input type="radio" formControlName="sinkRequired" [value]="true" /> Yes</label>
+        <label><input type="radio" formControlName="sinkRequired" [value]="false" /> No</label>
+      </fieldset>
+
+      <fieldset class="inline">
+        <legend>Clinical couch required?</legend>
+        <label><input type="radio" formControlName="clinicalCouchRequired" [value]="true" /> Yes</label>
+        <label><input type="radio" formControlName="clinicalCouchRequired" [value]="false" /> No</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="additionalRequirements">Other requirements (optional)</label>
+        <textarea id="additionalRequirements" rows="4" formControlName="additionalRequirements" maxlength="1000"></textarea>
+      </div>
+    </fieldset>
+
+    <div class="terms">
+      <label>
+        <input type="checkbox" formControlName="termsAccepted" />
+        I accept the terms and conditions for booking clinical space.
+      </label>
+      <p class="hint">Placeholder terms and conditions for this exercise.</p>
+      @if (isInvalid('termsAccepted')) {
+        <p class="field-error">You must accept the terms and conditions.</p>
+      }
+    </div>
+
+    <div class="actions">
+      <a routerLink="/requests" class="btn-secondary">Cancel</a>
+      <button type="submit" class="btn-primary" [disabled]="submitting()">
+        {{ submitting() ? 'Submitting...' : 'Submit request' }}
+      </button>
+    </div>
+  </form>
+</main>

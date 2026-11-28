@@ -1,0 +1,44 @@
+﻿@let user = authService.getCurrentUser();
+
+@if (user) {
+<header class="navbar">
+  <div class="nav-inner">
+    <a routerLink="/requests" class="nav-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="20" height="20">
+          <path d="M12 4h8v8h8v8h-8v8h-8v-8H4v-8h8z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="brand-name">MPFT Clinic Space</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+      <a routerLink="/requests" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4H9zM6 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1" /><path d="M8 12h8M8 16h5" /></svg>
+        Requests
+      </a>
+
+      @if (user.role === 'Requester') {
+      <a routerLink="/requests/new" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></svg>
+        New request
+      </a>
+      }
+    </nav>
+
+    <div class="nav-user">
+      <div class="avatar" aria-hidden="true">{{ user.name?.charAt(0) | uppercase }}</div>
+      <div class="user-meta">
+        <span class="user-name">{{ user.name }}</span>
+        <span class="user-role">{{ user.role }}</span>
+      </div>
+      <button type="button" class="btn-logout" (click)="authService.logout()" aria-label="Sign out">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="M10 17l-5-5 5-5M5 12h11" /></svg>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </div>
+</header>
+}
+
+<router-outlet></router-outlet>

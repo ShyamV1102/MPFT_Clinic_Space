@@ -1,0 +1,161 @@
+﻿:host {
+  display: block;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(160deg, #126667, #0b3b3c);
+  box-shadow: 0 2px 12px rgba(11, 59, 60, .18);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1200px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Brand */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: #fff;
+  text-decoration: none;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: #126667;
+  background: #fff;
+}
+.brand-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.brand-name em {
+  font-style: normal;
+  font-weight: 400;
+  opacity: .8;
+}
+
+/* Links */
+.nav-links {
+  display: flex;
+  gap: .35rem;
+  flex: 1;
+}
+.nav-links a {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .9rem;
+  font-size: .94rem;
+  font-weight: 500;
+  color: rgba(233, 247, 246, .8);
+  text-decoration: none;
+  border-radius: 9px;
+  transition: background .2s, color .2s;
+}
+.nav-links a svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav-links a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+}
+.nav-links a.active {
+  color: #0b3b3c;
+  background: #fff;
+  font-weight: 600;
+}
+
+/* User */
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #0b3b3c;
+  background: #7fe0dd;
+}
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.user-name {
+  font-size: .9rem;
+  font-weight: 600;
+  color: #fff;
+}
+.user-role {
+  font-size: .76rem;
+  color: rgba(233, 247, 246, .65);
+}
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-left: .4rem;
+  padding: .45rem .8rem;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 500;
+  color: #e9f7f6;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.btn-logout svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btn-logout:hover {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .45);
+}
+.nav-links a:focus-visible,
+.btn-logout:focus-visible,
+.nav-brand:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(127, 224, 221, .5);
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  .nav-inner { gap: .75rem; padding: 0 1rem; }
+  .brand-name,
+  .user-meta,
+  .btn-logout span { display: none; }
+  .nav-links a { padding: .5rem .6rem; }
+}

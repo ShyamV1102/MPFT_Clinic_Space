@@ -1,0 +1,51 @@
+<main class="page">
+  <div class="page-head">
+    <h1>{{ isAdmin() ? 'All requests' : 'My requests' }}</h1>
+    @if (!isAdmin()) {
+      <a routerLink="/requests/new" class="btn-primary">New request</a>
+    }
+  </div>
+
+  @if (loading()) {
+    <p>Loading requests...</p>
+  } @else if (errorMessage()) {
+    <p class="alert" role="alert">{{ errorMessage() }}</p>
+  } @else if (requests().length === 0) {
+    <p class="empty">
+      {{ isAdmin() ? 'No requests have been submitted yet.' : "You haven't made any requests yet." }}
+    </p>
+  } @else {
+    <table class="table">
+      <caption class="sr-only">{{ isAdmin() ? 'All clinical space requests' : 'Your clinical space requests' }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          @if (isAdmin()) { <th scope="col">Requester</th> }
+          <th scope="col">Location</th>
+          <th scope="col">Start</th>
+          <th scope="col">End</th>
+          <th scope="col">Status</th>
+          <th scope="col">Submitted</th>
+          <th scope="col"><span class="sr-only">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of requests(); track r.id) {
+          <tr>
+            <td>{{ r.id }}</td>
+            @if (isAdmin()) { <td>{{ r.requesterName }}</td> }
+            <td>
+              {{ r.buildingName }}
+              <span class="muted">{{ r.siteName }}, {{ r.regionName }}</span>
+            </td>
+            <td>{{ r.startDateTime | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ r.endDateTime | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td><span class="status" [class]="'status status-' + r.status.toLowerCase()">{{ r.status }}</span></td>
+            <td>{{ r.createdAt | date: 'dd/MM/yyyy' }}</td>
+            <td><a [routerLink]="['/requests', r.id]">View<span class="sr-only"> request {{ r.id }}</span></a></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</main>
